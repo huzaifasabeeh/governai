@@ -1,0 +1,69 @@
+version: 1
+default_decision: deny
+
+blocked_paths:
+  patterns:
+    - ".env"
+    - ".env.*"
+    - "*.env"
+  block_traversal: true
+  workspace_only: true
+
+risk_levels:
+  low:
+    requires_approval: false
+  medium:
+    requires_approval: false
+  high:
+    requires_approval: true
+
+tools:
+  read_file:
+    risk: low
+  list_files:
+    risk: low
+  write_file:
+    risk: medium
+  run_tests:
+    risk: medium
+  delete_file:
+    risk: high
+
+agents:
+  manager:
+    permissions: {}
+  research:
+    permissions:
+      read_file:
+        allowed_prefixes:
+          - "*"
+      list_files:
+        allowed_prefixes:
+          - "*"
+  coding:
+    permissions:
+      read_file:
+        allowed_prefixes:
+          - "*"
+      list_files:
+        allowed_prefixes:
+          - "*"
+      write_file:
+        allowed_prefixes:
+          - "src/"
+      delete_file:
+        allowed_prefixes:
+          - "src/"
+  testing:
+    permissions:
+      read_file:
+        allowed_prefixes:
+          - "*"
+      list_files:
+        allowed_prefixes:
+          - "*"
+      write_file:
+        allowed_prefixes:
+          - "tests/"
+      run_tests:
+        allowed_prefixes: []
